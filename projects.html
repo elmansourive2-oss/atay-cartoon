@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar-MA" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="صفحة بسيطة باش تشوف مشاريع الفيديو ديالك وفين وصل كل واحد.">
+  <title>مشاريعي</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20312b;
+      --muted: #65736d;
+      --paper: #f6f2e9;
+      --card: #fffefa;
+      --line: #e4e7dd;
+      --green: #1e6b4e;
+      --green-soft: #e3f3e8;
+      --amber: #8b5a12;
+      --amber-soft: #fff0d3;
+      --gray-soft: #edf0ed;
+      --red: #8d3c34;
+      --red-soft: #fae9e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      width: min(100% - 28px, 680px);
+      margin-inline: auto;
+      padding: 24px 0 36px;
+    }
+    header { margin-bottom: 20px; }
+    .eyebrow {
+      margin: 0 0 4px;
+      color: var(--green);
+      font-size: .95rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 8vw, 2.5rem);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    .intro {
+      max-width: 42rem;
+      margin: 10px 0 16px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #checked-at { color: var(--muted); font-size: .88rem; }
+    button {
+      min-height: 42px;
+      border: 1px solid #cbd8ce;
+      border-radius: 12px;
+      padding: 8px 13px;
+      background: #fffefa;
+      color: var(--green);
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #d59636;
+      outline-offset: 3px;
+    }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .card {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 3px 12px rgb(32 49 43 / 4%);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h2 { margin: 0; font-size: 1.16rem; line-height: 1.4; }
+    .card p { margin: 8px 0 13px; color: var(--muted); font-size: .96rem; }
+    .status {
+      flex: 0 0 auto;
+      max-width: 48%;
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: var(--gray-soft);
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 750;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .status[data-state="ready"] { background: var(--green-soft); color: var(--green); }
+    .status[data-state="running"] { background: var(--amber-soft); color: var(--amber); }
+    .status[data-state="issue"] { background: var(--red-soft); color: var(--red); }
+    .status[data-state="waiting"], .status[data-state="unknown"] { background: var(--gray-soft); color: var(--muted); }
+    .card a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      border: 1px solid #cbd8ce;
+      border-radius: 12px;
+      padding: 7px 12px;
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .card a:hover, button:hover { background: #f1f7f1; }
+    footer { margin-top: 20px; color: var(--muted); font-size: .86rem; }
+    @media (min-width: 600px) {
+      main { padding-top: 36px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card:first-child { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">بلا تعقيد</p>
+      <h1>مشاريعي</h1>
+      <p class="intro">كل مشروع ف بلاصتو، و الحالة ديالو باينة. كنجيب آخر وضع ملي كتفتح الصفحة.</p>
+      <div class="toolbar">
+        <span id="checked-at" aria-live="polite">كنشوفو الحالة...</span>
+        <button id="refresh" type="button">حدّث الحالة</button>
+      </div>
+    </header>
+
+    <section class="cards" id="projects" aria-label="المشاريع">
+      <article class="card" data-repo="atay-cartoon" data-workflow="true">
+        <div class="card-top">
+          <h2>أتاي — الكارطون</h2>
+          <span class="status" data-status data-state="waiting">كنشوفو الحالة...</span>
+        </div>
+        <p>الريل ديال أتاي بالنعناع، ومعاه الصور واللقطات.</p>
+        <a href="https://elmansourive2-oss.github.io/atay-cartoon/" target="_blank" rel="noopener noreferrer">حل المشروع</a>
+      </article>
+
+      <article class="card" data-repo="atay-video" data-workflow="true">
+        <div class="card-top">
+          <h2>أتاي — التيتر وكارتة النهاية</h2>
+          <span class="status" data-status data-state="waiting">كنشوفو الحالة...</span>
+        </div>
+        <p>مقدمة قصيرة وكارتة كتجي ف آخر الفيديو.</p>
+        <a href="https://github.com/elmansourive2-oss/atay-video" target="_blank" rel="noopener noreferrer">حل المشروع</a>
+      </article>
+
+    </section>
+
+    <footer>الحالة كتتحدّث ملي كتفتح الصفحة، وتقدر تحدّثها بالزر. <a href="https://elmansourive2-oss.github.io/atay-cartoon/">رجع للريل ديال أتاي</a></footer>
+  </main>
+  <script>
+    (() => {
+      const owner = 'elmansourive2-oss';
+      const api = `https://api.github.com/repos/${owner}`;
+      const headers = { Accept: 'application/vnd.github+json' };
+      const labels = {
+        ready: ['واجد', 'ready'],
+        running: ['خدام دابا', 'running'],
+        issue: ['كنصلحو شي حاجة', 'issue'],
+        waiting: ['مازال ما تصاوب حتى فيديو', 'waiting'],
+        unknown: ['التحديث ما وصلش دابا', 'unknown']
+      };
+      const statusText = (run) => {
+        if (!run) return labels.waiting;
+        if (run.status && run.status !== 'completed') return labels.running;
+        if (run.conclusion === 'success') return labels.ready;
+        if (run.conclusion === 'failure' || run.conclusion === 'timed_out') return labels.issue;
+        if (run.conclusion === 'cancelled') return ['موقوف دابا', 'waiting'];
+        return ['كنراجعوه', 'waiting'];
+      };
+      const setStatus = (element, pair) => {
+        element.textContent = pair[0];
+        element.dataset.state = pair[1];
+      };
+      async function latestRun(repo) {
+        const response = await fetch(`${api}/${repo}/actions/runs?per_page=1`, { headers, cache: 'no-store' });
+        if (!response.ok) throw new Error('status unavailable');
+        const data = await response.json();
+        return data.workflow_runs && data.workflow_runs[0] ? data.workflow_runs[0] : null;
+      }
+      async function updateCard(card) {
+        const status = card.querySelector('[data-status]');
+        try {
+          setStatus(status, ['كنشوفو الحالة...', 'waiting']);
+          setStatus(status, statusText(await latestRun(card.dataset.repo)));
+        } catch (_) {
+          setStatus(status, labels.unknown);
+        }
+      }
+      async function refreshAll() {
+        const button = document.querySelector('#refresh');
+        const checked = document.querySelector('#checked-at');
+        button.disabled = true;
+        button.textContent = 'كنحدّث...';
+        const cards = Array.from(document.querySelectorAll('[data-workflow="true"]'));
+        await Promise.all(cards.map(updateCard));
+        const time = new Intl.DateTimeFormat('ar-MA', { hour: 'numeric', minute: '2-digit' }).format(new Date());
+        checked.textContent = `تحدّثات الحالة ف ${time}`;
+        button.disabled = false;
+        button.textContent = 'حدّث الحالة';
+      }
+      document.querySelector('#refresh').addEventListener('click', refreshAll);
+      refreshAll();
+      window.setInterval(refreshAll, 15 * 60 * 1000);
+    })();
+  </script>
+</body>
+</html>
