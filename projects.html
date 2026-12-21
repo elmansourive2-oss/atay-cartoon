@@ -27,8 +27,9 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.6;
+      font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
     }
     main {
       width: min(100% - 28px, 680px);
@@ -52,7 +53,7 @@
       max-width: 42rem;
       margin: 10px 0 16px;
       color: var(--muted);
-      font-size: 1.02rem;
+      font-size: 1.05rem;
     }
     .toolbar {
       display: flex;
@@ -85,6 +86,18 @@
       border-radius: 18px;
       background: var(--card);
       box-shadow: 0 3px 12px rgb(32 49 43 / 4%);
+      animation: card-enter 420ms cubic-bezier(.2,.7,.2,1) both;
+      transition: transform 220ms cubic-bezier(.2,.7,.2,1), box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .card:nth-child(2) { animation-delay: 90ms; }
+    .card:hover, .card:focus-within {
+      transform: translateY(-3px);
+      border-color: #cbd8ce;
+      box-shadow: 0 9px 24px rgb(32 49 43 / 9%);
+    }
+    @keyframes card-enter {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .card-top {
       display: flex;
@@ -92,8 +105,8 @@
       justify-content: space-between;
       gap: 10px;
     }
-    h2 { margin: 0; font-size: 1.16rem; line-height: 1.4; }
-    .card p { margin: 8px 0 13px; color: var(--muted); font-size: .96rem; }
+    h2 { margin: 0; font-size: 1.18rem; line-height: 1.4; }
+    .card p { margin: 8px 0 13px; color: var(--muted); font-size: 1rem; }
     .status {
       flex: 0 0 auto;
       max-width: 48%;
@@ -101,7 +114,7 @@
       padding: 4px 9px;
       background: var(--gray-soft);
       color: var(--ink);
-      font-size: .82rem;
+      font-size: .86rem;
       font-weight: 750;
       line-height: 1.45;
       text-align: center;
@@ -120,16 +133,23 @@
       color: var(--green);
       font-weight: 700;
       text-decoration: none;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
+    button { transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
     .card a:hover, button:hover { background: #f1f7f1; }
-    footer { margin-top: 20px; color: var(--muted); font-size: .86rem; }
+    footer { margin-top: 20px; color: var(--muted); font-size: .92rem; }
     @media (min-width: 600px) {
       main { padding-top: 36px; }
       .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .card:first-child { grid-column: 1 / -1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
