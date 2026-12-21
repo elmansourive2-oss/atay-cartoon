@@ -1,0 +1,37 @@
+name: بناء ريل 15 ثانية
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ffmpeg على ubuntu-latest
+    runs-on: ubuntu-latest
+    steps:
+      - name: جيب الملفات
+        uses: actions/checkout@v4
+
+      - name: نسخة ffmpeg
+        run: ffmpeg -version | head -1
+
+      - name: ركب ffmpeg إلا ما كانش
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+
+      - name: صنع الفيديو من الملفات
+        run: bash scripts/build.sh
+
+      - name: رفع الفيديو كـ artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atay-highlight
+          path: out/atay-highlight.mp4
+          if-no-files-found: error
+          retention-days: 7
