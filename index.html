@@ -8,19 +8,77 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header class="hero">
   <div class="wrap">
     <p class="kicker">كارطون دارجة</p>
     <h1>أتاي</h1>
-    <p class="lead">شخصية كارطون كتوجد أتاي بالنعنع ف 14 وقفة. الصفحة كتجمع الريل، التبديلات إطار بإطار، و الستايلات.</p>
+    <p class="lead">شخصية كارطون كتوجد أتاي بالنعنع ف 14 وقفة: من الكاس و البريق حتى الصبة و الشرب. الصفحة كتجمع الريل كامل، تبديل إطار بإطار، و ستة ستايلات للشخصية.</p>
   </div>
 </header>
+
 <main class="wrap">
+
   <section id="reel">
-    <h2><small>الريل</small>الفيديو كامل</h2>
-    <p class="note">هاد الجزء من الصفحة غادي يتزاد ف التعديل الجاي.</p>
+    <h2><small>01 — الريل</small>الفيديو كامل</h2>
+    <p class="note">50.8 ثانية، 1080×1920، 30 إطار ف الثانية. 14 وقفة و 13 حركة، و كل حركة فيها 6 مفاتيح باش اليد تمشي بالتدريج بلا ما تنقز.</p>
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="assets/poster.jpg">
+        <source src="assets/atay.mp4" type="video/mp4">
+        المتصفح ديالك ما كيشغلش الفيديو. الملف: <code>assets/atay.mp4</code>
+      </video>
+    </div>
+    <ul class="stats">
+      <li><b>50.8 ث</b><span>الطول</span></li>
+      <li><b>14</b><span>وقفة</span></li>
+      <li><b>13</b><span>حركة</span></li>
+    </ul>
   </section>
+
+  <section id="transition">
+    <h2><small>02 — التبديل</small>إطار بإطار</h2>
+    <p class="note">هادو 36 إطار ديال تبديل واحد: من الوقفة الأولى حتى بداية الصبة. الصور الوسطية تولدو وحدة بوحدة، ماشي محسوبين ب الحساب، حيت الحساب كيخلي اليد تخرج مزيونة بجوج.</p>
+    <figure class="frame">
+      <img src="assets/transition.jpg" alt="تبديل واحد من الوقفة الأولى حتى الصبة، 36 إطار" loading="lazy">
+      <figcaption>تبديل واحد، 36 إطار: كل جوج صفوف = 18 إطار.</figcaption>
+    </figure>
+  </section>
+
+  <section id="styles">
+    <h2><small>03 — الستايلات</small>ستة ستايلات</h2>
+    <p class="note">نفس الشخصية ب ستة طرق مختلفة: من الفلات ڤيكتور حتى الكولاج الورقي. هادو اللي كنختار من بينهم قبل ما نبدا التوليد.</p>
+    <figure class="frame">
+      <img src="assets/styles.png" alt="ستة ستايلات للشخصية: فلات، 3D، خط سميك، باند ديسيني، كولاج، ستيک فيكير" loading="lazy">
+      <figcaption>1 فلات · 2 3D · 3 خط سميك · 4 باند ديسيني · 5 كولاج · 6 ستيک فيكير</figcaption>
+    </figure>
+  </section>
+
+  <section id="cards">
+    <h2><small>04 — الشرح</small>12 كارطة</h2>
+    <p class="note">12 كارطة من شرح بالدارجة، كل وحدة فيها فكرة وحدة و الشخصية كتقولها.</p>
+    <figure class="frame">
+      <img src="assets/cards.jpg" alt="12 كارطة شرح بالدارجة" loading="lazy">
+      <figcaption>12 كارطة: من «11 سكيل واجدين» حتى «كتب يوتيوب ف الكومنت».</figcaption>
+    </figure>
+  </section>
+
+  <section id="github">
+    <h2><small>05 — الريبو</small>شنو كيدير GitHub</h2>
+    <p class="note">هاد الصفحة عايشة ف ريبو (repository) ف GitHub. الريبو ماشي غير تخزين: كل نسخة محفوظة، و كل تعديل عندو سجل.</p>
+    <ul class="stats">
+      <li><b>التاريخ</b><span>كل تعديل (commit) كيتسجل ب النص و التاريخ، و كتقدر تشوف الفرق بين أي جوج نسخ.</span></li>
+      <li><b>الرجوع</b><span>إلا تخرب شي حاجة، كترجع لأي نسخة قديمة بلا ما تعاود من الأول.</span></li>
+      <li><b>النشر</b><span>GitHub Pages كيقدم الصفحة ك لينك كيخدم ف الأنترنيت، و كيتحدث وحدو من بعد كل تعديل.</span></li>
+    </ul>
+  </section>
+
 </main>
-<footer><div class="wrap">موراد المنصور — <span>2026</span></div></footer>
+
+<footer>
+  <div class="wrap">
+    موراد المنصور — <span>2026</span> · هاد الصفحة كتقرا من GitHub، و كل تعديل كيتسجل ف التاريخ.
+  </div>
+</footer>
+
 </body>
 </html>

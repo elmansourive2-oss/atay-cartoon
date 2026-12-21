@@ -52,3 +52,10 @@ figcaption{margin-top:14px;color:var(--soft);font-size:.95rem}
 footer{padding:44px 0 60px;color:var(--soft);font-size:.92rem;text-align:center}
 footer a{color:var(--mint)}
 a{color:var(--mint)}
+
+/* video: portrait, no layout jump */
+.video-frame video{
+  aspect-ratio:9/16; height:min(78vh,760px); width:auto; max-width:100%;
+  object-fit:contain; background:#120d0a;
+}
+.video-frame{max-width:520px;margin:0 auto}
