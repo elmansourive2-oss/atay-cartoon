@@ -38,8 +38,15 @@ jobs:
           assert features.check('raqm'), 'Raqm is missing: Arabic shaping would be wrong'
           PY
 
-      - name: نسخة ffmpeg
-        run: ffmpeg -version | head -1
+      - name: ffmpeg
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg >/dev/null
+          fi
+          command -v ffmpeg
+          ffmpeg -version | head -1
 
       - name: الفيديو الأول — تايبوغرافي متحرك
         run: python scripts/motion_sting.py
@@ -74,6 +81,10 @@ jobs:
           cp out/sting.mp4 out/grid.mp4 out/motion.sha256 renders/
           cp out/sting.mp4.b64.part* out/grid.mp4.b64.part* renders/
           git add renders
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+            exit 0
+          fi
           git commit -m "فيديوهات صنعها GitHub Actions بالكود [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push

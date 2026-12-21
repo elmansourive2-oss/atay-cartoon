@@ -3,6 +3,12 @@ name: بناء ريل 15 ثانية
 on:
   push:
     branches: [main, master]
+    paths:
+      - 'assets/atay.mp4'
+      - 'assets/title.png'
+      - 'assets/caption.png'
+      - 'scripts/build.sh'
+      - '.github/workflows/highlight.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,14 +23,15 @@ jobs:
       - name: جيب الملفات
         uses: actions/checkout@v4
 
-      - name: نسخة ffmpeg
-        run: ffmpeg -version | head -1
-
-      - name: ركب ffmpeg إلا ما كانش
+      - name: ffmpeg
         run: |
+          set -euo pipefail
           if ! command -v ffmpeg >/dev/null 2>&1; then
-            sudo apt-get update && sudo apt-get install -y ffmpeg
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg >/dev/null
           fi
+          command -v ffmpeg
+          ffmpeg -version | head -1
 
       - name: صنع الفيديو من الملفات
         run: bash scripts/build.sh
@@ -53,6 +60,10 @@ jobs:
           cp out/atay-highlight.sha256 renders/
           cp out/atay-highlight.mp4.b64.part* renders/
           git add renders
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+            exit 0
+          fi
           git commit -m "الفيديو اللي صنعو GitHub Actions [skip ci]"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
