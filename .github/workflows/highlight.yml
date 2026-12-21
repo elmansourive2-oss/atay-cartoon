@@ -54,4 +54,5 @@ jobs:
           cp out/atay-highlight.mp4.b64.part* renders/
           git add renders
           git commit -m "الفيديو اللي صنعو GitHub Actions [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
