@@ -6,11 +6,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
     name: ffmpeg على ubuntu-latest
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
     runs-on: ubuntu-latest
     steps:
       - name: جيب الملفات
@@ -35,3 +36,22 @@ jobs:
           path: out/atay-highlight.mp4
           if-no-files-found: error
           retention-days: 7
+
+      - name: checksum و تقسيم base64
+        run: |
+          cd out
+          sha256sum atay-highlight.mp4 | tee atay-highlight.sha256
+          base64 -w0 atay-highlight.mp4 | split -b 900k -d -a 1 - atay-highlight.mp4.b64.part
+          ls -l
+
+      - name: كوميت الفيديو ف الريبو
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p renders
+          cp out/atay-highlight.mp4 renders/
+          cp out/atay-highlight.sha256 renders/
+          cp out/atay-highlight.mp4.b64.part* renders/
+          git add renders
+          git commit -m "الفيديو اللي صنعو GitHub Actions [skip ci]"
+          git push
